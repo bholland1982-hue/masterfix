@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#050505"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>COMMAND</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+  <button class="menu" onclick="openModal('About COMMAND','COMMAND is a daily system for emotional mastery, recovery, leadership, and the 17 Path: power with humility.')">☰</button>
+  <div class="mini-logo">♛</div>
+  <button class="menu" onclick="resetToday()">↺</button>
+</header>
+
+<section id="home" class="screen active">
+  <section class="brand-card">
+    <img src="command_logo.png" class="main-logo" alt="COMMAND logo"/>
+    <p class="kicker">COMMAND • THE 17 PATH</p>
+    <h1>Calm Wins Wars.</h1>
+    <p class="sub">A daily operating system for recovery, leadership, emotional mastery, and power with humility.</p>
+  </section>
+
+  <section class="dashboard-card">
+    <p class="kicker">TODAY'S 17 COMMAND</p>
+    <h2 id="homeCommand"></h2>
+    <p id="homeThought"></p>
+    <button onclick="newHomeCommand()">New Command</button>
+  </section>
+
+  <section class="checkin-card">
+    <p class="kicker">EMOTIONAL CHECK-IN</p>
+    <h3>Where are you today?</h3>
+    <div class="mood-grid">
+      <button onclick="setMood('Calm')">Calm</button>
+      <button onclick="setMood('Reactive')">Reactive</button>
+      <button onclick="setMood('Focused')">Focused</button>
+      <button onclick="setMood('Overwhelmed')">Overwhelmed</button>
+      <button onclick="setMood('Rebuilding')">Rebuilding</button>
+      <button onclick="setMood('Ego')">Ego Triggered</button>
+    </div>
+    <p id="moodResponse">Choose your state. COMMAND will meet you there.</p>
+  </section>
+
+  <section class="progress-card">
+    <div class="ring" id="ritualRing"><span id="ritualPercent">0%</span><small>ritual</small></div>
+    <div class="checklist">
+      <div onclick="showScreen('reflections')">Reflection <span id="checkReflection">○</span></div>
+      <div onclick="showScreen('meditate')">Meditation <span id="checkMeditation">○</span></div>
+      <div onclick="showScreen('journal')">Journal <span id="checkJournal">○</span></div>
+    </div>
+  </section>
+
+  
+<section class="visual-system-card">
+  <p class="kicker">COMMAND SYSTEM</p>
+  <h2>Identity + Sections</h2>
+  <img src="command_visual_system.png" class="visual-system-img" alt="COMMAND visual system"/>
+</section>
+
+<section class="quick-actions">
+    <button onclick="showScreen('reflections')">Start Reflection</button>
+    <button onclick="showScreen('meditate')">Start Meditation</button>
+    <button onclick="showScreen('wisdom')">Open Wisdom</button>
+    <button onclick="showScreen('social')">Social + Elite</button>
+    <button onclick="showScreen('monetize')">Elite / Social</button>
+    <button onclick="showScreen('journal')">Journal</button>
+  </section>
+</section>
+
+<section id="reflections" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>REFLECTIONS</p><button onclick="nextReflection()">→</button></div>
+
+  <section class="category-tabs" id="reflectionTabs"></section>
+
+  <section class="daily-reflection expanded">
+    <p class="kicker" id="reflectionCategory"></p>
+    <h2 id="reflectionTitle"></h2>
+    <p id="reflectionBody"></p>
+    <div class="practice-box"><b>Today’s Practice</b><ul id="reflectionPractice"></ul></div>
+    <div class="prompt-box"><b>Journal Prompt</b><p id="reflectionPrompt"></p></div>
+    <h3 class="daily-command" id="reflectionCommand"></h3>
+    <div class="action-row">
+      <button onclick="completeReflection()">Complete</button>
+      <button onclick="favoriteCurrentReflection()">Save</button>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Reflection Archive</p>
+    <div id="reflectionArchive"></div>
+  </section>
+</section>
+
+<section id="meditate" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>MEDITATE</p><button onclick="nextMeditation()">→</button></div>
+
+  <section class="category-tabs" id="meditationTabs"></section>
+
+  <section class="daily-reflection expanded">
+    <p class="kicker" id="meditationCategory"></p>
+    <h2 id="meditationTitle"></h2>
+    <p id="meditationOpening"></p>
+    <div class="timer-box">
+      <div class="breath-orb" id="breathOrb">Breathe</div>
+      <p id="timerText">60 seconds</p>
+      <button onclick="startMeditationTimer()">Start 60-Second Reset</button>
+    </div>
+    <div class="practice-box"><b>Guided Prompts</b><ul id="meditationPrompts"></ul></div>
+    <h3 class="daily-command" id="meditationAffirmation"></h3>
+    <div class="action-row">
+      <button onclick="completeMeditation()">Complete</button>
+      <button onclick="favoriteCurrentMeditation()">Save</button>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Meditation Archive</p>
+    <div id="meditationArchive"></div>
+  </section>
+</section>
+
+<section id="wisdom" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>WISDOM</p><button onclick="shuffleWisdom()">↻</button></div>
+
+  <section class="daily-reflection">
+    <p class="kicker">Quote / Mantra of the Moment</p>
+    <h2 id="wisdomMain"></h2>
+    <div class="action-row">
+      <button onclick="shuffleWisdom()">New</button>
+      <button onclick="favoriteCurrentWisdom()">Save</button>
+    </div>
+  </section>
+
+  <section class="category-tabs" id="wisdomTabs"></section>
+
+  <section class="archive-card">
+    <p class="kicker">Deep Quote & Mantra Archive</p>
+    <div id="wisdomArchive"></div>
+  </section>
+
+  
+<section class="archive-card">
+  <p class="kicker">Premium Themes</p>
+  <div class="theme-grid">
+    <button onclick="setTheme('classic')">Classic Gold</button>
+    <button onclick="setTheme('crimson')">Crimson</button>
+    <button onclick="setTheme('obsidian')">Obsidian</button>
+    <button onclick="setTheme('royal')">Royal</button>
+  </div>
+</section>
+
+<section class="archive-card">
+    <p class="kicker">Saved Favorites</p>
+    <div id="favoritesArchive"></div><button onclick="exportUserData()">Export Favorites / Journal</button>
+  </section>
+</section>
+
+<section id="growth" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>GROWTH</p><button onclick="nextLevel()">→</button></div>
+
+  <section class="path-card">
+    <p class="kicker">THE 17 PATH</p>
+    <div class="path-symbol" id="levelNumber">1</div>
+    <h2 id="levelTitle"></h2>
+    <p id="levelText"></p>
+    <div class="practice-box"><b>Level Practice</b><ul id="levelPractice"></ul></div>
+    <button onclick="completeLevel()">Complete Level Practice</button>
+    <button onclick="nextLevel()">Advance Path</button>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">17 Numerology Integration</p>
+    <div class="number-card"><b>1</b><p>Leadership, initiative, independence, identity, decisive action.</p></div>
+    <div class="number-card"><b>7</b><p>Reflection, wisdom, spirituality, analysis, inner truth.</p></div>
+    <div class="number-card"><b>17</b><p>Power with humility. Leadership guided by wisdom. Ambition grounded in purpose.</p></div>
+    <div class="number-card"><b>8</b><p>1 + 7 = 8. Responsibility, achievement, material power, karmic balance, stewardship.</p></div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Shadow Balance</p>
+    <h2 id="shadowPrompt"></h2>
+    <button onclick="newShadow()">New Shadow Prompt</button>
+  </section>
+</section>
+
+<section id="journal" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>JOURNAL</p><button onclick="clearJournalConfirm()">⌫</button></div>
+
+  <section class="daily-reflection">
+    <p class="kicker">Structured Journal</p>
+    <div class="journal-prompts" id="journalPromptButtons"></div>
+    <textarea id="journalText" placeholder="What did I learn about myself today?"></textarea>
+    <button onclick="saveJournal()">Save Entry</button>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">Journal Entries</p>
+    <div id="entries"></div>
+  </section>
+</section>
+
+
+<section id="social" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>SOCIAL + ELITE</p><button>⌯</button></div>
+
+  <section class="archive-card">
+    <p class="kicker">Follow COMMAND</p>
+    <div class="social-grid">
+      <a href="#" onclick="openModal('TikTok','Add your TikTok profile link here when ready.');return false;">TikTok</a>
+      <a href="#" onclick="openModal('Instagram','Add your Instagram profile link here when ready.');return false;">Instagram</a>
+      <a href="#" onclick="openModal('X','Add your X profile link here when ready.');return false;">X</a>
+    </div>
+  </section>
+
+  <section class="archive-card">
+    <p class="kicker">COMMAND Elite</p>
+    <h2>Premium Unlocks</h2>
+    <div class="number-card"><b>$4.99/mo</b><p>Advanced reflections, meditation packs, leadership programs, premium archive access, and future audio meditations.</p></div>
+    <div class="number-card"><b>$79 Lifetime</b><p>One-time unlock for lifetime COMMAND Elite access.</p></div>
+    <button onclick="openModal('COMMAND Elite','Payment integration comes next. This screen is now ready for Stripe, Gumroad, or App Store subscriptions later.')">Preview Monetization</button>
+  </section>
+</section>
+
+
+<section id="monetize" class="screen">
+  <div class="page-head"><button onclick="showScreen('home')">‹</button><p>ELITE</p><button>⌯</button></div>
+  <section class="archive-card monetization-page">
+    <p class="kicker">COMMAND ELITE</p>
+    <h2>Choose Your Path</h2>
+    <p>Premium access unlocks deeper reflection systems, guided meditations, advanced 17 Path training, premium themes, favorites, and future audio sessions.</p>
+    <div class="tier-grid">
+      <div class="tier-card"><p class="mini">Free</p><h3>$0</h3><ul><li>Daily Command</li><li>Basic reflections</li><li>Journal</li><li>Wisdom samples</li></ul></div>
+      <div class="tier-card"><p class="mini">Monthly</p><h3>$4.99</h3><span>/month</span><ul><li>Full archive</li><li>Advanced meditations</li><li>Premium themes</li><li>Favorites</li></ul></div>
+      <div class="tier-card"><p class="mini">Yearly</p><h3>$39</h3><span>/year</span><ul><li>Best recurring value</li><li>Leadership programs</li><li>Recovery tracks</li><li>All premium packs</li></ul></div>
+      <div class="tier-card featured"><p class="mini">Lifetime</p><h3>$79</h3><span>one-time</span><ul><li>Lifetime Elite</li><li>Founder pricing</li><li>Future content packs</li><li>17 Path programs</li></ul></div>
+    </div>
+    <button onclick="openModal('COMMAND Elite','Payment integration comes next. Recommended launch pricing: $4.99/month, $39/year, $79 lifetime.')">Preview Checkout</button>
+  </section>
+  <section class="archive-card">
+    <p class="kicker">Social Media</p>
+    <h2>Follow The 17 Path</h2>
+    <div class="social-grid large">
+      <a href="https://www.tiktok.com/@the17path" target="_blank">TikTok</a>
+      <a href="https://www.instagram.com/the17path" target="_blank">Instagram</a>
+      <a href="https://x.com/the17path" target="_blank">X</a>
+      <a href="#" onclick="openModal('Community','Future private community link goes here.');return false;">Community</a>
+    </div>
+  </section>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav active" onclick="showScreen('home')"><span>⌂</span>Home</button>
+  <button class="nav" onclick="showScreen('reflections')"><span>†</span>Reflect</button>
+  <button class="nav" onclick="showScreen('meditate')"><span>◎</span>Meditate</button>
+  <button class="nav" onclick="showScreen('wisdom')"><span>☉</span>Wisdom</button>
+  <button class="nav" onclick="showScreen('growth')"><span>17</span>Path</button>
+  <button class="nav" onclick="showScreen('journal')"><span>✎</span>Journal</button>
+</nav>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
